@@ -33,6 +33,7 @@ export default function ProjectsPage() {
         <Typography sx={{ fontSize: 14, color: "#555", lineHeight: 1.8 }}>{project.description}</Typography>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: .75, mt: 2 }}>{project.tags.map(tag => <Chip key={tag} label={tag} size="small" sx={{ fontSize: 11, bgcolor: "#f3f3f3", borderRadius: 1, height: 25 }} />)}</Box>
         <ProjectDetails project={project} />
+        {["Relay", "Muvv"].includes(project.title) && <Link href={`/projects/${project.title.toLowerCase()}`} underline="none" sx={{ display: "inline-flex", mt: 2, color: "#111", fontSize: 14, borderBottom: "1px solid #aaa", pb: .5 }}>Explore {project.title}</Link>}
         {project.link && <Link href={project.link} target="_blank" rel="noopener noreferrer" underline="none" sx={{ display: "inline-flex", gap: 1, alignItems: "center", color: "#111", mt: 2, fontSize: 14, "&:hover": { gap: 1.5 } }}>Visit website <ArrowOutwardIcon sx={{ fontSize: 17 }} /></Link>}
       </Box>
     </motion.div>)}</AnimatePresence></Box>

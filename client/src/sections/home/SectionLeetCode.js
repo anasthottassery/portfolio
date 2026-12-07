@@ -79,7 +79,7 @@ export default function SectionLeetCode() {
       id="leetcode"
       component="section"
       aria-labelledby="leetcode-heading"
-      sx={{ py: { xs: "4rem", md: "6rem" }, borderTop: "1px solid #e0e0e0" }}
+      sx={{ py: { xs: "3rem", md: "4rem" }, borderTop: "1px solid #e0e0e0" }}
     >
       <Container maxWidth={false} sx={{ maxWidth: "1170px", mx: "auto", px: "20px" }}>
         {/* Header Block: Kicker, Headline, and CTA Link */}
@@ -118,13 +118,13 @@ export default function SectionLeetCode() {
                 id="leetcode-heading"
                 component="h2"
                 sx={{
-                  fontSize: { xs: 36, sm: 48, md: 64 },
+                  fontSize: { xs: 30, sm: 38, md: 46 },
                   fontWeight: 500,
                   lineHeight: 1.1,
                   letterSpacing: "-0.03em",
                 }}
               >
-                A little better, every day.
+                Practice behind the projects.
               </Typography>
             </Box>
 
