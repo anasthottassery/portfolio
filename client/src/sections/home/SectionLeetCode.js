@@ -234,7 +234,9 @@ export default function SectionLeetCode() {
               <>
                 <Box
                   ref={calendarRef}
-                  data-lenis-prevent
+                  // Keep vertical wheel gestures with Lenis; only the horizontal
+                  // calendar gesture should use native scrolling.
+                  data-lenis-prevent-horizontal
                   tabIndex={0}
                   role="region"
                   aria-label="LeetCode submission calendar; scroll horizontally to see all dates"
