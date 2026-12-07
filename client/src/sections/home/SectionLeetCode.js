@@ -59,7 +59,7 @@ function ActivityRow({ source, index }) {
       <div><strong>{data ? data.total.toLocaleString("en-GB") : error ? "—" : <Skeleton width={70} />}</strong><span>{source.label}</span></div><div><strong>{data ? data.active : error ? "—" : <Skeleton width={45}/>}</strong><span>Active days</span></div>
     </div></div>
     <div className={styles.activity}><div className={styles.period}><span>PAST 365 DAYS</span><span>{data ? `Through ${dateLabel(data.end)}` : "Automatic updates"}</span></div>
-      <div className={styles.calendarSlot}>{data ? <Calendar source={source} data={data}/> : error ? <div className={styles.failure} role="status"><p>{source.name} activity is temporarily unavailable.</p><button onClick={reload}>Try again <span aria-hidden="true">↻</span></button></div> : <div role="status" aria-label={`Loading ${source.name} activity`}><Skeleton variant="rectangular" height={180} sx={{ borderRadius: 1 }}/></div>}</div>
+      <div className={styles.calendarSlot}>{data ? <Calendar source={source} data={data}/> : error ? <div className={styles.failure} role="status"><p>{source.name} activity is temporarily unavailable.</p><button onClick={reload}>Try again <span aria-hidden="true">↻</span></button></div> : <div role="status" aria-label={`Loading ${source.name} activity`}><Skeleton variant="rectangular" height={150} sx={{ borderRadius: 1 }}/></div>}</div>
       <div className={styles.rowFooter}><span>{error && data ? "Showing last loaded activity." : "Scroll sideways to explore the year"}</span><span>{data ? `Checked ${new Date(data.checkedAt).toLocaleTimeString("en-GB", {hour:"2-digit",minute:"2-digit"})}` : error ? "Not connected" : "Loading activity…"}{error && data && <button onClick={reload}>Retry</button>}</span></div>
     </div>
   </article></Reveal>;
@@ -67,7 +67,7 @@ function ActivityRow({ source, index }) {
 export default function SectionLeetCode() {
   return <Box id="leetcode" component="section" aria-labelledby="activity-heading" sx={homeSectionStyle}><Container maxWidth={false} sx={{ maxWidth: "1170px", mx: "auto", px: "20px" }}>
     <Reveal><div className={styles.header}><div><p className={styles.kicker}>CODE & CONSISTENCY</p><h2 id="activity-heading">Building. Solving.<br/><span>Showing up.</span></h2></div><p className={styles.intro}>From building projects to practising problem solving. A glimpse into the work between the projects.</p></div></Reveal>
-    {sources.map((source,index) => <ActivityRow key={source.kind} source={source} index={index}/>)}
+    <div className={styles.platforms}>{sources.map((source,index) => <ActivityRow key={source.kind} source={source} index={index}/>)}</div>
     <div className={styles.footer}><p>Contributions and submissions are different measures of activity.<br/>Updated automatically; source data may be delayed.</p><div className={styles.legend} aria-label="Activity intensity from less to more"><span>Less</span>{colors.map(color=><i key={color} style={{background:color}}/>)}<span>More</span></div></div>
   </Container></Box>;
 }
