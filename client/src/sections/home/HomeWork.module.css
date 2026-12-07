@@ -22,3 +22,7 @@
 @media(max-width:800px){.researchGrid{gap:35px}.researchFoot{align-items:flex-start;flex-direction:column;gap:10px}.desktop{height:160px;left:4%;width:63%}.phone{right:4%;width:82px;height:165px}.scene{height:340px}}
 @media(max-width:600px){.publication{padding:28px 0;margin-top:20px;display:block;background:none}.researchGrid{grid-template-columns:1fr;gap:10px;padding:30px 0}.researchMap{transform:none;max-width:420px;width:100%;margin:auto;padding:15px 0 0}.researchMap svg{margin:12px 0}.publicationLinks{gap:28px}.researchName{font-size:64px}.scene{height:320px}.desktop{left:7%;top:15%;width:61%;height:150px}.phone{right:7%;height:155px;width:78px;top:33%}.screen span{display:block}.screen .deviceBar{display:flex}.screen .screenTitle{font-size:10px}.screen .deviceMeta{font-size:6px}.screen .phoneSignal{display:grid}.screen .phoneMark{font-size:32px}.sceneLabel{font-size:7px}.abstract{font-size:16px}.researchMeta{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.desktop,.phone,.transferTrack:after{animation:none!important}.publicationLinks a span{transition:none}}
+
+/* One content-width boundary per section. */
+.feature{padding:64px 0;border-top:1px solid #ddd}.publication{margin:0;padding:64px 0;border-top:1px solid #ddd;border-bottom:0}.featureGrid>div,.researchGrid>div{min-width:0}
+@media(max-width:899.95px){.feature,.publication{padding:48px 0}.publication{margin:0}}

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import Reveal from "@/components/Reveal";
+import { homeSectionStyle } from "./sectionStyle";
 import { Box, Container, Typography, Link, Tooltip, Button, Skeleton } from "@mui/material";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 
@@ -9,7 +10,6 @@ const colors = ["#ebebeb", "#b5b5b5", "#7e7e7e", "#444444", "#111111"];
 const formatDate = date => date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export default function SectionLeetCode() {
-  const reducedMotion = useReducedMotion();
   const calendarRef = useRef(null);
   const positioned = useRef(false);
   const [data, setData] = useState(null);
@@ -79,19 +79,11 @@ export default function SectionLeetCode() {
       id="leetcode"
       component="section"
       aria-labelledby="leetcode-heading"
-      sx={{ py: { xs: "3rem", md: "4rem" }, borderTop: "1px solid #e0e0e0" }}
+      sx={homeSectionStyle}
     >
       <Container maxWidth={false} sx={{ maxWidth: "1170px", mx: "auto", px: "20px" }}>
         {/* Header Block: Kicker, Headline, and CTA Link */}
-        <motion.div
-          initial={reducedMotion ? false : { y: 60, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.8,
-            ease: [0.17, 0.55, 0.55, 1],
-          }}
-        >
+        <Reveal>
           <Box
             sx={{
               display: "flex",
@@ -153,19 +145,10 @@ export default function SectionLeetCode() {
               <ArrowOutwardIcon sx={{ fontSize: "16px" }} />
             </Link>
           </Box>
-        </motion.div>
+        </Reveal>
 
         {/* Stats Row */}
-        <motion.div
-          initial={reducedMotion ? false : { y: 40, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.8,
-            ease: [0.17, 0.55, 0.55, 1],
-            delay: 0.15,
-          }}
-        >
+        <Reveal>
           <Box
             sx={{
               display: "flex",
@@ -219,19 +202,10 @@ export default function SectionLeetCode() {
               </Box>
             )}
           </Box>
-        </motion.div>
+        </Reveal>
 
         {/* Heatmap Grid & Legend (Borderless) */}
-        <motion.div
-          initial={reducedMotion ? false : { y: 40, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.8,
-            ease: [0.17, 0.55, 0.55, 1],
-            delay: 0.25,
-          }}
-        >
+        <Reveal>
           <Box sx={{ pt: { xs: 3, md: 4 } }}>
             {!data ? (
               error ? (
@@ -397,7 +371,7 @@ export default function SectionLeetCode() {
               </>
             )}
           </Box>
-        </motion.div>
+        </Reveal>
       </Container>
     </Box>
   );

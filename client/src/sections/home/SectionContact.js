@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import Reveal from "@/components/Reveal";
+import { homeSectionStyle } from "./sectionStyle";
 import { Container, Box, Typography } from "@mui/material";
 import AnimatedLink from "@/components/AnimatedLink";
 
@@ -10,10 +11,7 @@ function SectionContact() {
     <Box
       id="contact"
       component="section"
-      sx={{
-        py: { xs: "4rem", md: "6rem" },
-        borderTop: "1px solid #e0e0e0",
-      }}
+      sx={homeSectionStyle}
     >
       <Container
         maxWidth={false}
@@ -23,15 +21,7 @@ function SectionContact() {
           px: "20px",
         }}
       >
-        <motion.div
-          initial={{ y: 60, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{
-            duration: 0.8,
-            ease: [0.17, 0.55, 0.55, 1],
-          }}
-        >
+        <Reveal>
           <Typography
             sx={{
               fontSize: { xs: "60px", sm: "80px", md: "140px" },
@@ -42,18 +32,9 @@ function SectionContact() {
           >
             Let&apos;s Talk
           </Typography>
-        </motion.div>
+        </Reveal>
 
-        <motion.div
-          initial={{ y: 40, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{
-            duration: 0.8,
-            ease: [0.17, 0.55, 0.55, 1],
-            delay: 0.2,
-          }}
-        >
+        <Reveal>
           <Typography
             sx={{
               fontSize: { xs: "18px", md: "22px" },
@@ -67,18 +48,9 @@ function SectionContact() {
             Have a project in mind, want to collaborate, or just want to say
             hello? I&apos;d love to hear from you.
           </Typography>
-        </motion.div>
+        </Reveal>
 
-        <motion.div
-          initial={{ y: 40, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{
-            duration: 0.8,
-            ease: [0.17, 0.55, 0.55, 1],
-            delay: 0.3,
-          }}
-        >
+        <Reveal>
           <Box sx={{ mb: "2rem" }}>
             <Typography
               sx={{
@@ -96,7 +68,7 @@ function SectionContact() {
               thottassery.anas@gmail.com
             </AnimatedLink>
           </Box>
-        </motion.div>
+        </Reveal>
 
         <Box
           sx={{
@@ -107,16 +79,7 @@ function SectionContact() {
           }}
         />
 
-        <motion.div
-          initial={{ y: 40, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{
-            duration: 0.8,
-            ease: [0.17, 0.55, 0.55, 1],
-            delay: 0.4,
-          }}
-        >
+        <Reveal>
           <Typography
             sx={{
               fontSize: { xs: "14px", md: "16px" },
@@ -146,7 +109,7 @@ function SectionContact() {
               GitHub
             </AnimatedLink>
           </Box>
-        </motion.div>
+        </Reveal>
       </Container>
     </Box>
   );

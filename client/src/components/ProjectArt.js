@@ -1,10 +1,26 @@
 "use client";
-import { Box, Typography } from "@mui/material";
-const codes = { Relay: ["01 / DISCOVER", "02 / CONNECT", "03 / TRANSFER"], Muvv: ["LOCALIZE", "MAP", "NAVIGATE"], "Royal Gold Algo": ["REACT", "MARKET DATA", "RESPONSIVE UI"], "Fake News Detection": ["ARTICLE", "TF-IDF", "CLASSIFY"] };
+import { useEffect, useRef, useState } from "react";
+import styles from "./ProjectArt.module.css";
+const kinds = { Relay: "relay", Muvv: "muvv", "Royal Gold Algo": "market", "Fake News Detection": "news" };
 export default function ProjectArt({ title }) {
-  return <Box aria-hidden="true" sx={{ height: { xs: 180, md: 220 }, position: "relative", overflow: "hidden", bgcolor: title === "Relay" ? "#171717" : "#f0f0ee", color: title === "Relay" ? "#fff" : "#222", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "12px", backgroundImage: "radial-gradient(#8883 1px, transparent 1px)", backgroundSize: "18px 18px", "& .art-node": { transition: "transform .5s ease" }, ".project-card:hover & .art-node": { transform: "translateY(-5px)" } }}>
-    <Box sx={{ position: "absolute", inset: "12% 22%", border: "1px solid #8885", borderRadius: title === "Relay" ? "50%" : "16px", transform: "rotate(-9deg)" }} />
-    <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 1, md: 2 }, zIndex: 1, px: 2 }}>{codes[title].map((label, i) => <Box key={label} className="art-node" sx={{ bgcolor: title === "Relay" ? "#292929" : "#fff", border: "1px solid #8884", borderRadius: "8px", p: { xs: 1.25, md: 2 }, boxShadow: "0 6px 16px #00000008", transitionDelay: `${i * 60}ms !important` }}><Typography sx={{ fontFamily: "monospace", fontSize: { xs: 9, md: 11 }, letterSpacing: ".5px" }}>{label}</Typography></Box>)}</Box>
-    <Typography sx={{ position: "absolute", bottom: 12, left: 16, fontSize: 10, letterSpacing: 2, opacity: .6 }}>CONCEPT / {title.toUpperCase()}</Typography>
-  </Box>;
+  const ref = useRef(null);
+  const [active, setActive] = useState(false);
+  const kind = kinds[title] || "news";
+  useEffect(() => {
+    let inView = false;
+    const update = () => setActive(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }, { threshold: .1 });
+    if (ref.current) observer.observe(ref.current);
+    document.addEventListener("visibilitychange", update);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", update); };
+  }, []);
+  return <div ref={ref} aria-hidden="true" className={`${styles.art} ${styles[kind]} ${active ? styles.active : ""}`}>
+    <div className={styles.stage}>
+      {kind === "relay" && <><div className={styles.ring}/><div className={styles.device}><span>RELAY</span><strong>↗</strong><i/></div><div className={styles.mobile}><span>r.</span><i/></div><div className={styles.node}>↗</div></>}
+      {kind === "muvv" && <><div className={styles.floor}><div/><div/><div/><svg viewBox="0 0 260 160"><path d="M30 125H115V65H220" fill="none" stroke="currentColor" strokeWidth="5" strokeDasharray="7 5"/><circle cx="30" cy="125" r="8" fill="currentColor"/><path d="m207 53 15 12-15 12" fill="none" stroke="currentColor" strokeWidth="5"/></svg></div><div className={styles.pin}>↗</div></>}
+      {kind === "market" && <><div className={styles.chart}><span>MARKET OVERVIEW</span><div className={styles.bars}>{[30,55,42,78,65,105].map((height,i)=><i key={i} style={{height,animationDelay:`${i * -.4}s`}}/>)}</div><div className={styles.chartRule}/></div><div className={styles.coin}>↗</div></>}
+      {kind === "news" && <><div className={styles.sheetBack}/><div className={styles.sheet}><span>ARTICLE ANALYSIS</span><div className={styles.textLines}><i/><i/><i/><i/></div><div className={styles.scan}/><strong>TF–IDF</strong></div><div className={styles.classifier}>0 / 1</div></>}
+    </div>
+    <span className={styles.caption}>CONCEPT / {title.toUpperCase()}</span>
+  </div>;
 }
