@@ -7,3 +7,5 @@
 @media(max-width:700px){.visual{gap:20px;margin-top:32px}.scene{height:370px}.building{height:460px}.building .floor{scale:.58;translate:-15px 85px}.arPhone{top:18px;right:12%;height:245px}.floorLabel{display:none}.deviceLabel{margin-top:18px}.core{bottom:12%}.sceneInfo{padding:0 2px 12px}.caption{font-size:12px;line-height:1.7}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{padding:12px 6px;font-size:13px;min-width:0}.heroCopy{min-width:0}}
 @media(max-width:360px){.building .floor{scale:.5;translate:-10px 85px}.arPhone{right:10%}.laptop{width:145px}.phone{width:80px;right:7%}.pipeline{font-size:9px;gap:10px}}
 @media(max-width:700px){.deviceLabel{display:none}}
+
+.hero>div{min-width:0}.section:focus,.research:focus{outline:none}.section,.research{scroll-margin-top:24px}
