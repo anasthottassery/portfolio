@@ -109,7 +109,6 @@ export default function Home() {
         <Box aria-hidden="true" sx={{ width: 112, height: 2, bgcolor: "#e8e8e8", overflow: "hidden", borderRadius: 1 }}>
           <Box sx={{ width: "40%", height: "100%", bgcolor: "#111", borderRadius: 1, animation: "loader-sweep 1.4s ease-in-out infinite", "@keyframes loader-sweep": { "0%": { transform: "translateX(-100%)" }, "100%": { transform: "translateX(350%)" } }, "@media (prefers-reduced-motion: reduce)": { animation: "none", transform: "translateX(75%)" } }} />
         </Box>
-        <Typography sx={{ fontSize: 12, color: "#666", letterSpacing: 1 }}>Loading portrait…</Typography>
         {slowLoad && <Button onClick={() => setPortraitReady(true)} sx={{ color: "#111", fontSize: 12 }}>Continue while it loads</Button>}
       </Box>}
       <Box
